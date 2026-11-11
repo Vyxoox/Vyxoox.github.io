@@ -1,0 +1,315 @@
+{
+  "perfil": {
+    "nome": "Vittor Salvador de Oliveira",
+    "nome_curto": "Vittor Salvador",
+    "handle": "@Vyxoox",
+    "titulo": "Desenvolvedor Back-end Python & Full-stack Júnior",
+    "subtitulo": "Transformando processos manuais em sistemas web corporativos seguros, auditáveis e observáveis.",
+    "bio": "Técnico em Eletrônica e em Informática para Internet pela ETEC e graduando em Análise e Desenvolvimento de Sistemas (UNIP). Atuo com infraestrutura e desenvolvimento de sistemas internos em Python/Flask, com foco em arquitetura limpa, governança de dados e automação.",
+    "localizacao": "São José do Rio Preto, SP",
+    "disponibilidade": "Disponível para oportunidades Back-end Python & Full-stack Jr",
+    "email": "salvadorvittor4@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/vittorsalvador",
+    "github": "https://github.com/Vyxoox",
+    "avatar": "https://avatars.githubusercontent.com/u/200124267?v=4&s=256"
+  },
+  "pilares": [
+    {
+      "num": "01",
+      "titulo": "Base Hardware + Web",
+      "frente": "Dupla formação técnica na ETEC (Eletrônica + Informática para Internet) somada à graduação em ADS na UNIP.",
+      "verso_titulo": "Bastidores · Hardware → Software",
+      "verso_texto": "Da leitura de sensores em C++/ESP32 à modelagem relacional e back-end Python — visão ponta a ponta da camada física até a nuvem.",
+      "verso_tags": ["ETEC Eletrônica", "ETEC Info", "UNIP ADS"]
+    },
+    {
+      "num": "02",
+      "titulo": "Produção no Setor Público",
+      "frente": "Automação de relatórios e centralização de cadastro de servidores em Python/Flask com exclusão lógica.",
+      "verso_titulo": "Bastidores · Impacto & LGPD",
+      "verso_texto": "Eliminação de planilhas manuais e retrabalho com soft delete, busca rápida e evolução sanitizada para o Nexus Ops open source.",
+      "verso_tags": ["Python/Flask", "Soft Delete", "Relatórios"]
+    },
+    {
+      "num": "03",
+      "titulo": "Engenharia com Testes",
+      "frente": "Validação automatizada com Pytest, cobertura AST para auditoria, proteção CSRF/Rate Limit e CI/CD.",
+      "verso_titulo": "Bastidores · Shift-Left Quality",
+      "verso_texto": "Regras de negócio protegidas por testes antes do deploy (RN01/AST), métricas Prometheus e pipelines reprodutíveis.",
+      "verso_tags": ["Pytest", "AST Audit", "Prometheus"]
+    }
+  ],
+  "experiencia_profissional": [
+    {
+      "cargo": "Técnico em Informática & Desenvolvedor de Sistemas Internos",
+      "organizacao": "Órgão da Administração Pública Estadual",
+      "periodo": "03/2026 - Presente",
+      "descricao": "Atuação com infraestrutura, suporte técnico e desenvolvimento de aplicação interna em Python/Flask para centralização de dados de servidores, automação de relatórios recorrentes e gestão cadastral com exclusão lógica (soft delete).",
+      "tecnologias": ["Python", "Flask", "SQL", "HTML/CSS", "Git"]
+    }
+  ],
+  "formacao_academica": [
+    {
+      "curso": "Análise e Desenvolvimento de Sistemas (ADS)",
+      "instituicao": "UNIP — Universidade Paulista",
+      "periodo": "02/2026 - 07/2028",
+      "detalhe": "Em andamento"
+    },
+    {
+      "curso": "Técnico em Informática para Internet",
+      "instituicao": "ETEC Philadelpho Gouvêa Netto",
+      "periodo": "02/2024 - 06/2025",
+      "detalhe": "TCC: PetMatch (PHP/MySQL)"
+    },
+    {
+      "curso": "Técnico em Eletrônica",
+      "instituicao": "ETEC Philadelpho Gouvêa Netto",
+      "periodo": "02/2022 - 12/2024",
+      "detalhe": "TCC: Monitoramento IoT de Incêndio (ESP32/C++)"
+    }
+  ],
+  "habilidades": [
+    {
+      "grupo": "Back-end & Dados",
+      "itens": ["Python", "Flask", "SQLAlchemy", "MySQL", "SQLite", "Whoosh FTS", "Pytest", "Alembic"]
+    },
+    {
+      "grupo": "Front-end & Web",
+      "itens": ["JavaScript (ES6+)", "HTML5", "CSS3", "Jinja2", "PHP"]
+    },
+    {
+      "grupo": "Engenharia, Infra & IoT",
+      "itens": ["Git & GitHub Actions", "Docker", "Linux", "RBAC & LGPD", "Prometheus", "C / C++", "ESP32"]
+    }
+  ],
+  "jornada": [
+    {
+      "camada": "01",
+      "periodo": "02/2022 – 12/2024",
+      "titulo": "Técnico em Eletrônica",
+      "organizacao": "ETEC Philadelpho Gouvêa Netto",
+      "resumo": "Fundação em hardware, eletrônica digital, lógica embarcada com ESP32/C++ e prototipagem IoT no TCC de detecção de incêndio.",
+      "tags": ["Eletrônica", "C++", "ESP32", "IoT"],
+      "profundidade_label": "Fundação · Hardware"
+    },
+    {
+      "camada": "02",
+      "periodo": "02/2024 – 06/2025",
+      "titulo": "Técnico em Informática para Internet",
+      "organizacao": "ETEC Philadelpho Gouvêa Netto",
+      "resumo": "Transição para desenvolvimento web full-stack, modelagem de bancos relacionais e entrega do TCC PetMatch conectando adotantes a ONGs.",
+      "tags": ["PHP", "MySQL", "JavaScript", "Docker"],
+      "profundidade_label": "Camada Web · Full-stack"
+    },
+    {
+      "camada": "03",
+      "periodo": "02/2026 – 07/2028",
+      "titulo": "Graduação em ADS",
+      "organizacao": "UNIP — Universidade Paulista",
+      "resumo": "Aprofundamento em engenharia de software, algoritmos, estruturas de dados e projetos integradores em C e Python.",
+      "tags": ["ADS", "Algoritmos", "C", "Python"],
+      "profundidade_label": "Engenharia · Base Teórica"
+    },
+    {
+      "camada": "04",
+      "periodo": "03/2026 – Presente",
+      "titulo": "Sistemas Internos no Setor Público",
+      "organizacao": "Administração Pública Estadual",
+      "resumo": "Automação real em produção: centralização de dados de servidores, geração automatizada de relatórios e exclusão lógica em Python/Flask.",
+      "tags": ["Python", "Flask", "SQL", "Automação"],
+      "profundidade_label": "Produção · Impacto Real"
+    },
+    {
+      "camada": "05",
+      "periodo": "2026 – Presente",
+      "titulo": "Nexus Ops & Arquitetura Back-end",
+      "organizacao": "Projeto Open Source em Nuvem",
+      "resumo": "Reengenharia corporativa sanitizada do sistema em código aberto com busca Whoosh FTS, RBAC por diretoria, auditoria LGPD (AST 100%) e Prometheus.",
+      "tags": ["Flask 3.1", "SQLAlchemy 2.0", "Whoosh", "RBAC", "LGPD"],
+      "profundidade_label": "Núcleo · Arquitetura"
+    }
+  ],
+  "estudo_de_caso": {
+    "titulo": "Do Processo Manual à Plataforma Nexus Ops",
+    "subtitulo": "Como a automação de rotinas departamentais no setor público evoluiu para uma plataforma corporativa open source com dados fictícios, segurança defensiva e observabilidade.",
+    "contexto": "No ambiente real do departamento, dados de servidores e relatórios periódicos dependiam de processos manuais repetitivos. Para demonstrar a solução publicamente respeitando o sigilo institucional e a LGPD, reestruturei a arquitetura em uma versão corporativa com dados fictícios: o Nexus Ops.",
+    "antes": [
+      {
+        "titulo": "Planilhas descentralizadas e retrabalho",
+        "detalhe": "Dados espalhados em arquivos distintos exigiam consolidação manual frequente a cada novo relatório departamental."
+      },
+      {
+        "titulo": "Consultas lentas sem busca unificada",
+        "detalhe": "Localizar registros por documento, cargo ou setor dependia de filtros manuais e navegação em múltiplas guias."
+      },
+      {
+        "titulo": "Risco de perda de histórico em alterações",
+        "detalhe": "Edições e remoções diretas sem exclusão lógica (soft delete) aumentavam o risco de inconsistência cadastral."
+      },
+      {
+        "titulo": "Sem segregação de acesso nem auditoria",
+        "detalhe": "Ausência de controle granular por diretoria e falta de rastreabilidade imutável para conformidade com a LGPD."
+      }
+    ],
+    "depois": [
+      {
+        "titulo": "Base centralizada + Painel de KPIs",
+        "detalhe": "Persistência relacional em SQLAlchemy 2.0 + Alembic com exclusão lógica (soft delete) e visão executiva de headcount e contratos."
+      },
+      {
+        "titulo": "Busca instantânea Full-Text (Whoosh)",
+        "detalhe": "Indexação dedicada sem acentos para busca exata ou parcial por CPF, RG, matrícula, cargo, departamento ou fornecedor."
+      },
+      {
+        "titulo": "Relatórios automatizados em 1 clique",
+        "detalhe": "Exportação formatada em Excel (.xlsx via XlsxWriter) e trilhas de auditoria em .csv geradas automaticamente pelo back-end."
+      },
+      {
+        "titulo": "RBAC por diretoria, LGPD AST 100% & Prometheus",
+        "detalhe": "Escopo por diretoria, cobertura @audit_event validada via análise AST, mascaramento LGPD, anti-brute-force/CSRF e endpoint /metrics."
+      }
+    ],
+    "camadas_arquitetura": [
+      {
+        "nome": "Interface Jinja2",
+        "detalhe": "Templates semânticos + Design System responsivo"
+      },
+      {
+        "nome": "Blueprints Flask",
+        "detalhe": "Rotas modulares (auth, busca, edição, auditoria, planilha)"
+      },
+      {
+        "nome": "Segurança & RBAC",
+        "detalhe": "@audit_event, CSRF, Rate Limit, escopo por diretoria"
+      },
+      {
+        "nome": "Serviços",
+        "detalhe": "Whoosh FTS, mascaramento LGPD, alertas, XlsxWriter"
+      },
+      {
+        "nome": "ORM SQLAlchemy 2.0",
+        "detalhe": "Repositórios tipados e migrações Alembic"
+      },
+      {
+        "nome": "Banco + Índice FTS",
+        "detalhe": "SQLite/SQL Server + índice Whoosh + /metrics Prometheus"
+      }
+    ],
+    "demo_url": "https://nexus-ops-a8fr.onrender.com/",
+    "repo_url": "https://github.com/Vyxoox/nexus-ops",
+    "aviso_cold_start": "Hospedado no tier gratuito do Render: o primeiro acesso após inatividade pode levar ~30–50s para acordar o servidor.",
+    "credenciais_demo": [
+      {
+        "usuario": "admin",
+        "senha": "Admin@2026!",
+        "perfil": "DIRETORIA",
+        "escopo": "Superadmin (Painel Global, Auditoria, Usuários, Observabilidade)"
+      },
+      {
+        "usuario": "gestao.rh",
+        "senha": "Nexus@2026!",
+        "perfil": "RH",
+        "escopo": "Superadmin (Gestão Corporativa Global)"
+      },
+      {
+        "usuario": "lider.tech",
+        "senha": "Nexus@2026!",
+        "perfil": "TECH",
+        "escopo": "Admin Escopado (Terceirizados de DIR.TECH)"
+      },
+      {
+        "usuario": "gestao.ops",
+        "senha": "Nexus@2026!",
+        "perfil": "OPERACOES",
+        "escopo": "Admin Escopado (Terceirizados de DIR.OPS)"
+      }
+    ]
+  },
+  "projetos": [
+    {
+      "id": "nexus-ops",
+      "titulo": "Nexus Ops — Plataforma Corporativa de Gestão",
+      "descricao": "Plataforma web corporativa em Python/Flask que unifica painel executivo de KPIs, busca instantânea full-text (Whoosh), governança de contratos, RBAC por diretoria, trilha de auditoria LGPD validada via AST e observabilidade Prometheus.",
+      "tipo": "corporativo",
+      "categoria": "Back-end / Full-stack",
+      "status_badge": "Destaque · Demo ao Vivo",
+      "destaque": true,
+      "privado": false,
+      "aviso_privacidade": null,
+      "tecnologias": ["Python", "Flask", "SQLAlchemy", "Whoosh", "Pytest", "Prometheus"],
+      "impacto": "Evolução open source sanitizada do sistema desenvolvido para o setor público, com dados fictícios, exportação automatizada em .xlsx/.csv e proteção defensiva contra brute force e CSRF.",
+      "links": {
+        "repositorio": "https://github.com/Vyxoox/nexus-ops",
+        "demonstracao": "https://nexus-ops-a8fr.onrender.com/"
+      }
+    },
+    {
+      "id": "petmatch",
+      "titulo": "PetMatch — Plataforma de Adoção de Animais",
+      "descricao": "Sistema web full-stack desenvolvido como Trabalho de Conclusão de Curso (TCC) do Técnico em Informática para Internet na ETEC Philadelpho Gouvêa Netto para conectar adotantes a ONGs de proteção animal com filtros de busca e perfis dedicados.",
+      "tipo": "academico",
+      "categoria": "Full-stack · TCC",
+      "status_badge": "Open Source · TCC",
+      "destaque": false,
+      "privado": false,
+      "aviso_privacidade": null,
+      "tecnologias": ["PHP", "MySQL", "JavaScript", "CSS3", "Docker"],
+      "impacto": "Centralizou a divulgação de animais disponíveis, filtros por perfil e fluxo de contato direto entre interessados e abrigos parceiros.",
+      "links": {
+        "repositorio": "https://github.com/Vyxoox/PetMatch",
+        "demonstracao": null
+      }
+    },
+    {
+      "id": "ecotech-comunidade",
+      "titulo": "EcoTech Comunidade — UNIP Sustentável",
+      "descricao": "Portal web acessível (WCAG 2.1) e cartilha digital desenvolvidos como projeto de extensão de ADS na UNIP para educação ambiental, TI Verde, sanitização de dados (LGPD) e logística reversa de lixo eletrônico em São José do Rio Preto, Mirassol e Uchôa.",
+      "tipo": "academico",
+      "categoria": "Web Acessível · Extensão UNIP",
+      "status_badge": "Open Source · Demo",
+      "destaque": false,
+      "privado": false,
+      "aviso_privacidade": null,
+      "tecnologias": ["HTML5", "CSS3", "JavaScript", "WCAG 2.1", "Web Speech API"],
+      "impacto": "Integrou leitor de voz em português (Web Speech API), alto contraste, ajuste dinâmico de fonte, localizador regional de ecopontos no Google Maps, checklist LGPD e calculadora de TI Verde.",
+      "links": {
+        "repositorio": "https://github.com/Vyxoox/ecotech-comunidade-unip",
+        "demonstracao": "https://vyxoox.github.io/ecotech-comunidade-unip/"
+      }
+    },
+    {
+      "id": "monitoramento-iot-incendio",
+      "titulo": "Monitoramento IoT de Incêndio",
+      "descricao": "Protótipo de sistema embarcado desenvolvido como TCC do Técnico em Eletrônica na ETEC, integrando microcontrolador ESP32 e sensores de fumaça e calor para detecção precoce com disparo de alertas automatizados.",
+      "tipo": "academico",
+      "categoria": "Hardware / IoT",
+      "status_badge": "Protótipo TCC · Em revisão",
+      "destaque": false,
+      "privado": false,
+      "aviso_privacidade": null,
+      "tecnologias": ["C++", "ESP32", "IoT", "Sensores"],
+      "impacto": "Integrou leitura contínua de sensores físicos a rotinas de alerta em tempo real via WhatsApp/Telegram; código passando por revisão técnica antes de publicação no GitHub.",
+      "links": {
+        "repositorio": null,
+        "demonstracao": null
+      }
+    },
+    {
+      "id": "portfolio-ssg",
+      "titulo": "Engine SSG de Portfólio em Python",
+      "descricao": "Gerador de site estático customizado em Python e Jinja2 que compila este portfólio em milissegundos a partir de contrato JSON validado por testes automatizados no Pytest e esteira de CI/CD.",
+      "tipo": "pessoal",
+      "categoria": "Engenharia · SSG",
+      "status_badge": "Open Source · Este Site",
+      "destaque": false,
+      "privado": false,
+      "aviso_privacidade": null,
+      "tecnologias": ["Python", "Jinja2", "Pytest", "HTML5", "CSS3", "JavaScript"],
+      "impacto": "Separa totalmente camada de dados, lógica de compilação, testes de governança e interface estática com zero custo de servidor e zero cold start.",
+      "links": {
+        "repositorio": "https://github.com/Vyxoox/Vyxoox.github.io",
+        "demonstracao": "https://vyxoox.github.io/"
+      }
+    }
+  ]
+}
