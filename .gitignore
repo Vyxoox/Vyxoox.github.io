@@ -9,5 +9,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Pasta compilada (gerada pelo CI/CD ou build local)
+# Pasta compilada e dependências de build (geradas pelo CI/CD ou build local)
 dist/
+.pydeps/
