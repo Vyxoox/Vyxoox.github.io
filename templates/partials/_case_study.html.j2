@@ -1,0 +1,103 @@
+<section id="estudo-de-caso" class="section case-section" aria-labelledby="case-title">
+    <div class="section-header case-header-row">
+        <div>
+            <span class="eyebrow">ESTUDO DE CASO · ANTES × DEPOIS</span>
+            <h2 id="case-title">{{ estudo_de_caso.titulo }}</h2>
+            <p class="section-lead">{{ estudo_de_caso.subtitulo }}</p>
+        </div>
+
+        <div class="case-switcher" role="group" aria-label="Modo de visualização do estudo de caso">
+            <button type="button" class="switch-btn active" data-case-view="compare" aria-pressed="true">Comparar Lado a Lado</button>
+            <button type="button" class="switch-btn" data-case-view="antes" aria-pressed="false">Antes · Manual</button>
+            <button type="button" class="switch-btn" data-case-view="depois" aria-pressed="false">Depois · Nexus Ops</button>
+        </div>
+    </div>
+
+    <div class="context-banner">
+        <strong>Contexto &amp; Sanitização LGPD:</strong> {{ estudo_de_caso.contexto }}
+    </div>
+
+    <div id="case-comparison" class="case-comparison" data-view="compare">
+        <article class="case-panel case-before" data-spotlight="true" data-reveal="true" style="--stagger: 0;" aria-label="Cenário anterior ao sistema">
+            <div class="case-panel-header">
+                <span class="case-badge badge-before">ANTES</span>
+                <h3>Processo Manual &amp; Gargalos</h3>
+            </div>
+            <ul class="case-list">
+                {% for item in estudo_de_caso.antes %}
+                <li>
+                    <strong>{{ item.titulo }}</strong>
+                    <p>{{ item.detalhe }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="case-panel case-after" data-spotlight="true" data-reveal="true" style="--stagger: 1;" aria-label="Solução implementada com Nexus Ops">
+            <div class="case-panel-header">
+                <span class="case-badge badge-after">DEPOIS</span>
+                <h3>Arquitetura Nexus Ops</h3>
+            </div>
+            <ul class="case-list">
+                {% for item in estudo_de_caso.depois %}
+                <li>
+                    <strong>{{ item.titulo }}</strong>
+                    <p>{{ item.detalhe }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+        </article>
+    </div>
+
+    <!-- Pipeline visual da arquitetura em camadas -->
+    <div class="arch-block">
+        <div class="arch-header">
+            <h3>Arquitetura em Camadas</h3>
+            <span>Separação de responsabilidades do template à observabilidade</span>
+        </div>
+        <ol class="arch-pipeline">
+            {% for camada in estudo_de_caso.camadas_arquitetura %}
+            <li class="arch-node" data-reveal="true" style="--node-index: {{ loop.index0 }}; --stagger: {{ loop.index0 }};">
+                <span class="arch-step">{{ "%02d" | format(loop.index) }}</span>
+                <strong>{{ camada.nome }}</strong>
+                <small>{{ camada.detalhe }}</small>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+
+    <!-- Credenciais de Demonstração na nuvem -->
+    <div class="demo-credentials-box">
+        <div class="demo-creds-header">
+            <div>
+                <h3>Teste o Nexus Ops ao Vivo (Dados Fictícios)</h3>
+                <p class="cold-start-note">⏱️ {{ estudo_de_caso.aviso_cold_start }}</p>
+            </div>
+            <div class="demo-creds-actions">
+                <a href="{{ estudo_de_caso.demo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-crimson">Acessar Demo no Render</a>
+                <a href="{{ estudo_de_caso.repo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Repositório GitHub</a>
+            </div>
+        </div>
+
+        <div class="creds-grid">
+            {% for cred in estudo_de_caso.credenciais_demo %}
+            <div class="cred-card">
+                <div class="cred-top">
+                    <span class="cred-role">{{ cred.perfil }}</span>
+                    <small>{{ cred.escopo }}</small>
+                </div>
+                <div class="cred-fields">
+                    <div class="cred-row">
+                        <span>Usuário: <code>{{ cred.usuario }}</code></span>
+                        <button type="button" class="copy-btn" data-copy="{{ cred.usuario }}" aria-label="Copiar usuário {{ cred.usuario }}">Copiar</button>
+                    </div>
+                    <div class="cred-row">
+                        <span>Senha: <code>{{ cred.senha }}</code></span>
+                        <button type="button" class="copy-btn" data-copy="{{ cred.senha }}" aria-label="Copiar senha de {{ cred.usuario }}">Copiar</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

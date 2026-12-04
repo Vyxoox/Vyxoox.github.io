@@ -1,0 +1,97 @@
+{% set camada_inicial = jornada[0].camada if jornada else "00" %}
+{% set label_inicial = jornada[0].profundidade_label if jornada else "Sem marcos" %}
+{% set largura_inicial = (100 / build_meta.total_marcos) | round | int if build_meta.total_marcos else 0 %}
+
+<section id="jornada" class="section journey-section" aria-labelledby="journey-title">
+    <div class="section-header journey-header">
+        <div>
+            <span class="eyebrow">TRAJETÓRIA &amp; PROFUNDIDADE</span>
+            <h2 id="journey-title">Linha do Tempo Interativa</h2>
+            <p class="section-lead">Role ou clique em cada marco para navegar pelas camadas técnicas — o plano de fundo reage à profundidade da evolução.</p>
+        </div>
+
+        <div id="depth-hud" class="depth-hud" aria-live="polite">
+            <div class="depth-hud-top">
+                <span>Camada <strong id="depth-layer-num">{{ camada_inicial }}</strong> / {{ "%02d" | format(build_meta.total_marcos) }}</span>
+                <span id="depth-layer-title" class="depth-hud-label">{{ label_inicial }}</span>
+            </div>
+            <div class="depth-bar">
+                <div id="depth-bar-fill" class="depth-bar-fill" style="width: {{ largura_inicial }}%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-container">
+        <div class="timeline-rail" aria-hidden="true">
+            <div id="timeline-rail-fill" class="timeline-rail-fill"></div>
+        </div>
+
+        <div class="timeline-steps">
+            {% for marco in jornada %}
+            <article
+                class="timeline-step{% if loop.first %} is-active{% endif %}"
+                data-depth-index="{{ loop.index0 }}"
+                data-layer="{{ marco.camada }}"
+                data-depth-label="{{ marco.profundidade_label }}"
+                data-reveal="true"
+                style="--stagger: {{ loop.index0 }};"
+                tabindex="0"
+                role="button"
+                aria-pressed="{{ 'true' if loop.first else 'false' }}"
+            >
+                <div class="step-marker">
+                    <span class="step-layer">{{ marco.camada }}</span>
+                </div>
+                <div class="step-body">
+                    <div class="step-meta">
+                        <span class="step-period">{{ marco.periodo }}</span>
+                        <span class="step-depth-tag">{{ marco.profundidade_label }}</span>
+                    </div>
+                    <h3>{{ marco.titulo }}</h3>
+                    <p class="step-org">{{ marco.organizacao }}</p>
+                    <p class="step-summary">{{ marco.resumo }}</p>
+                    <div class="tags">
+                        {% for tag in marco.tags %}
+                        <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Resumo formal de Experiência e Formação (RF02) -->
+    <div class="trajectory-summary grid-2-col">
+        <article class="bento-card">
+            <span class="eyebrow">ATUAÇÃO PROFISSIONAL</span>
+            <h3>Experiência</h3>
+            {% for exp in experiencia_profissional %}
+            <div class="formal-item">
+                <h4>{{ exp.cargo }}</h4>
+                <p class="institution">{{ exp.organizacao }} • <small>{{ exp.periodo }}</small></p>
+                <p>{{ exp.descricao }}</p>
+                <div class="tags">
+                    {% for tec in exp.tecnologias %}
+                    <span class="tag">{{ tec }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </article>
+
+        <article class="bento-card">
+            <span class="eyebrow">ORDEM CRONOLÓGICA REVERSA</span>
+            <h3>Formação Acadêmica</h3>
+            {% for form in formacao_academica %}
+            <div class="formal-item">
+                <h4>{{ form.curso }}</h4>
+                <p class="institution">{{ form.instituicao }} • <small>{{ form.periodo }}</small></p>
+                {% if form.detalhe %}
+                <p class="formal-detail">{{ form.detalhe }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </article>
+    </div>
+</section>

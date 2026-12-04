@@ -1,0 +1,166 @@
+{% set boot_first = "Python SSG v" ~ build_meta.python_version ~ " · " ~ build_meta.total_projetos ~ " projetos compilados · pytest OK" %}
+{% set boot_second = 'Sistema pronto. Clique em um comando ou digite "help".' %}
+{% set destaque = estudo_de_caso.destaque_hero or {} %}
+
+<section id="inicio" class="section bento-hero" aria-label="Apresentação e painel técnico">
+    <div class="bento-grid">
+        <!-- Card Principal de Identidade -->
+        <article class="bento-card bento-hero-card" data-spotlight="true" data-tilt="true" data-reveal="true" style="--stagger: 0;">
+            <div class="hero-meta-row">
+                <span class="status-pill">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    {{ perfil.disponibilidade }}
+                </span>
+                <span class="location-pill">📍 {{ perfil.localizacao }}</span>
+            </div>
+
+            <div class="hero-identity-row">
+                <div class="hero-avatar-wrap">
+                    <img class="hero-avatar" src="{{ perfil.avatar }}" alt="Foto de {{ perfil.nome_curto }}" width="84" height="84" loading="eager" decoding="async">
+                    <span class="hero-avatar-fallback" aria-hidden="true">{{ build_meta.iniciais_avatar }}</span>
+                </div>
+                <div class="hero-identity-text">
+                    <h1 class="hero-title">
+                        {{ perfil.nome_curto }}
+                        <span class="handle-badge">{{ perfil.handle }}</span>
+                    </h1>
+                    <p class="hero-role">{{ perfil.titulo }}</p>
+                </div>
+            </div>
+            <p class="hero-subtitle">{{ perfil.subtitulo }}</p>
+            <p class="hero-bio">{{ perfil.bio }}</p>
+
+            <div class="hero-actions">
+                <a href="#estudo-de-caso" class="btn btn-crimson">Explorar Nexus Ops</a>
+                <a href="{{ perfil.github }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub</a>
+                <a href="{{ perfil.linkedin }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+                <a href="mailto:{{ perfil.email }}" class="btn btn-outline">E-mail</a>
+            </div>
+        </article>
+
+        <!-- Card Terminal Interativo -->
+        <article class="bento-card bento-terminal-card" data-reveal="true" style="--stagger: 1;" aria-label="Terminal interativo do portfólio">
+            <div class="terminal-header">
+                <div class="terminal-dots" aria-hidden="true">
+                    <span class="dot dot-crimson"></span>
+                    <span class="dot dot-violet"></span>
+                    <span class="dot dot-smoke"></span>
+                </div>
+                <span class="terminal-title">{{ build_meta.terminal_user }}@portfolio: ~</span>
+                <span class="terminal-badge">BASH</span>
+            </div>
+
+            <div class="terminal-chips" aria-label="Atalhos de comandos">
+                <button type="button" class="term-chip" data-cmd="help">help</button>
+                <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+                <button type="button" class="term-chip" data-cmd="stack">stack</button>
+                <button type="button" class="term-chip" data-cmd="nexus">nexus</button>
+                <button type="button" class="term-chip" data-cmd="projetos">projetos</button>
+                <button type="button" class="term-chip" data-cmd="jornada">jornada</button>
+                <button type="button" class="term-chip" data-cmd="theme">theme</button>
+                <button type="button" class="term-chip" data-cmd="clear">clear</button>
+            </div>
+
+            <div
+                id="terminal-output"
+                class="terminal-output"
+                role="log"
+                aria-live="polite"
+                tabindex="0"
+                data-boot-first="{{ boot_first }}"
+                data-boot-second="{{ boot_second }}"
+            >
+                <div class="term-line term-line-muted">{{ boot_first }}</div>
+                <div class="term-line term-line-accent">{{ boot_second }}</div>
+            </div>
+
+            <form id="terminal-form" class="terminal-input-row">
+                <label for="terminal-input" class="terminal-prompt">{{ build_meta.terminal_user }}@portfolio:~$</label>
+                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="digite help, whoami, nexus..." aria-label="Comando do terminal">
+            </form>
+        </article>
+
+        <!-- Card Destaque Nexus Ops -->
+        <article class="bento-card bento-nexus-card" data-spotlight="true" data-tilt="true" data-reveal="true" style="--stagger: 2;">
+            <div class="card-top-row">
+                <span class="eyebrow">{{ destaque.eyebrow | default("CASE PRINCIPAL · EM PRODUÇÃO") }}</span>
+                <span class="badge badge-live">{{ destaque.badge | default("Demo ao Vivo") }}</span>
+            </div>
+            <h2 class="bento-heading">{{ destaque.titulo | default("Nexus Ops — Gestão Corporativa & Governança") }}</h2>
+            <p class="bento-text">{{ destaque.descricao | default("") }}</p>
+
+            <div class="kpi-grid">
+                {% for kpi in destaque.kpis or [] %}
+                <div class="kpi-pill">
+                    <strong>{{ kpi.titulo }}</strong>
+                    <span>{{ kpi.detalhe }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="card-actions">
+                <a href="{{ estudo_de_caso.demo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-crimson">Abrir Demo (Render)</a>
+                <a href="{{ estudo_de_caso.repo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Ver Código</a>
+                <a href="#estudo-de-caso" class="btn btn-sm btn-outline">Comparar Antes × Depois</a>
+            </div>
+        </article>
+
+        <!-- Card Stack & Telemetria de Build -->
+        <article class="bento-card bento-stack-card" data-spotlight="true" data-tilt="true" data-reveal="true" style="--stagger: 3;">
+            <div class="card-top-row">
+                <span class="eyebrow">STACK &amp; ENGENHARIA</span>
+                <span class="badge badge-ssg">Python SSG</span>
+            </div>
+
+            <div class="skill-groups">
+                {% for grupo in habilidades %}
+                <div class="skill-group">
+                    <h3>{{ grupo.grupo }}</h3>
+                    <div class="tags">
+                        {% for item in grupo.itens %}
+                        <span class="tag">{{ item }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="telemetry-footer">
+                <span class="telemetry-dot" aria-hidden="true"></span>
+                <span>Build Python {{ build_meta.python_version }} · {{ build_meta.total_projetos }} projetos · Pytest CI · {{ build_meta.data_build }}</span>
+            </div>
+        </article>
+
+        <!-- 3 Pilares de Posicionamento (Flip 3D Interativo) -->
+        {% for pilar in pilares %}
+        <article
+            class="bento-card bento-pillar flip-card"
+            tabindex="0"
+            role="button"
+            aria-pressed="false"
+            aria-label="Virar card {{ pilar.titulo }}"
+            data-reveal="true"
+            style="--stagger: {{ loop.index0 }};"
+        >
+            <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                    <span class="pillar-num">{{ pilar.num }}</span>
+                    <h3>{{ pilar.titulo }}</h3>
+                    <p>{{ pilar.frente }}</p>
+                    <span class="flip-hint">Bastidores ↻</span>
+                </div>
+                <div class="flip-face flip-back">
+                    <span class="eyebrow">{{ pilar.verso_titulo }}</span>
+                    <p>{{ pilar.verso_texto }}</p>
+                    <div class="tags">
+                        {% for tag in pilar.verso_tags %}
+                        <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    <span class="flip-hint">Voltar ↺</span>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>

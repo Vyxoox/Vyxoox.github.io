@@ -198,6 +198,30 @@
     "demo_url": "https://nexus-ops-a8fr.onrender.com/",
     "repo_url": "https://github.com/Vyxoox/nexus-ops",
     "aviso_cold_start": "Hospedado no tier gratuito do Render: o primeiro acesso após inatividade pode levar ~30–50s para acordar o servidor.",
+    "destaque_hero": {
+      "eyebrow": "CASE PRINCIPAL · EM PRODUÇÃO",
+      "badge": "Demo ao Vivo",
+      "titulo": "Nexus Ops — Gestão Corporativa & Governança",
+      "descricao": "Reengenharia open source em Python/Flask da automação desenvolvida no setor público, unificando KPIs executivos, busca full-text e conformidade com a LGPD usando dados fictícios.",
+      "kpis": [
+        {
+          "titulo": "Whoosh FTS",
+          "detalhe": "Busca instantânea sem acentos"
+        },
+        {
+          "titulo": "RBAC Escopado",
+          "detalhe": "Diretoria, RH, Tech e Ops"
+        },
+        {
+          "titulo": "AST Audit 100%",
+          "detalhe": "@audit_event + mascaramento LGPD"
+        },
+        {
+          "titulo": "Prometheus",
+          "detalhe": "/metrics, /healthz & /readyz"
+        }
+      ]
+    },
     "credenciais_demo": [
       {
         "usuario": "admin",
@@ -311,5 +335,11 @@
         "demonstracao": "https://vyxoox.github.io/"
       }
     }
-  ]
+  ],
+  "contato_form": {
+    "action": "https://api.web3forms.com/submit",
+    "access_key": "522ffd34-e498-4677-b54f-1a853a6e5022",
+    "subject": "Novo contato via Portfólio (vyxoox.github.io)",
+    "from_name": "Portfólio Vittor Salvador"
+  }
 }

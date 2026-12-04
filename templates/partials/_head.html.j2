@@ -1,0 +1,32 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ perfil.nome_curto }} ({{ perfil.handle }}) | {{ perfil.titulo }}</title>
+    <meta name="description" content="{{ perfil.subtitulo }} {{ perfil.bio }}">
+    <meta property="og:title" content="{{ perfil.nome_curto }} | {{ perfil.titulo }}">
+    <meta property="og:description" content="{{ perfil.subtitulo }}">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#100b00">
+
+    <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- RN03: aplica tema e preferência de animações salvos antes da primeira renderização -->
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+                const savedMotion = localStorage.getItem("portfolio-motion") || "on";
+                document.documentElement.setAttribute("data-theme", savedTheme);
+                document.documentElement.setAttribute("data-motion", savedMotion);
+            } catch (err) {
+                document.documentElement.setAttribute("data-theme", "dark");
+                document.documentElement.setAttribute("data-motion", "on");
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="static/css/style.css">
+</head>

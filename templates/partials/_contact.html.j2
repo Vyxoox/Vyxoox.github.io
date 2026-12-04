@@ -1,0 +1,66 @@
+{% set form_cfg = contato_form or {} %}
+
+<section id="contato" class="section contact-section" aria-labelledby="contact-title">
+    <div class="contact-layout">
+        <article class="bento-card contact-info-card" data-spotlight="true" data-reveal="true" style="--stagger: 0;">
+            <span class="eyebrow">VAMOS CONVERSAR</span>
+            <h2 id="contact-title">Contato &amp; Oportunidades</h2>
+            <p>
+                Aberto a oportunidades como <strong>Desenvolvedor Back-end Python</strong> ou <strong>Full-stack Júnior</strong>, freelas de automação e troca de ideias sobre arquitetura web.
+            </p>
+
+            <div class="direct-contact-list">
+                <div class="direct-item">
+                    <div>
+                        <small>E-mail direto</small>
+                        <strong>{{ perfil.email }}</strong>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="{{ perfil.email }}" aria-label="Copiar endereço de e-mail">Copiar</button>
+                </div>
+                <div class="direct-item">
+                    <div>
+                        <small>Localização</small>
+                        <strong>{{ perfil.localizacao }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="{{ perfil.linkedin }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">LinkedIn</a>
+                <a href="{{ perfil.github }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+                <a href="mailto:{{ perfil.email }}" class="btn btn-outline">Abrir E-mail</a>
+            </div>
+        </article>
+
+        <article class="bento-card contact-form-card" data-reveal="true" style="--stagger: 1;">
+            <h3>Envie uma Mensagem</h3>
+            <p class="text-muted">Validação local instantânea (e-mail válido e mensagem com mínimo de 10 caracteres).</p>
+
+            <!-- Formulário configurado com Web3Forms para envio serverless -->
+            <form id="contact-form" action="{{ form_cfg.action | default('https://api.web3forms.com/submit') }}" method="POST" class="contact-form" novalidate>
+                <input type="hidden" name="access_key" value="{{ form_cfg.access_key | default('') }}">
+                <input type="hidden" name="subject" value="{{ form_cfg.subject | default('Novo contato via Portfólio') }}">
+                <input type="hidden" name="from_name" value="{{ form_cfg.from_name | default(perfil.nome_curto) }}">
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+
+                <div class="form-group">
+                    <label for="nome">Seu Nome</label>
+                    <input type="text" id="nome" name="name" required placeholder="Como devo te chamar?">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Seu E-mail</label>
+                    <input type="email" id="email" name="email" required placeholder="voce@empresa.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="message" rows="4" required placeholder="Conte sobre a vaga, projeto ou desafio técnico..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-crimson">Enviar Mensagem</button>
+                <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+            </form>
+        </article>
+    </div>
+</section>

@@ -1,0 +1,76 @@
+<section id="projetos" class="section projects-section" aria-labelledby="projects-title">
+    <div class="section-header">
+        <span class="eyebrow">PORTFÓLIO TÉCNICO</span>
+        <h2 id="projects-title">Dashboard de Projetos</h2>
+        <p class="section-lead">Filtre por tecnologia ou clique em qualquer tag de um card para explorar os repositórios e estudos.</p>
+    </div>
+
+    <div class="projects-toolbar">
+        <div class="filter-bar" role="group" aria-label="Filtrar projetos por tecnologia">
+            <button type="button" class="filter-btn active" data-filter="todos" aria-pressed="true">Todos</button>
+            {% for tec in build_meta.filtros_tecnologia %}
+            <button type="button" class="filter-btn" data-filter="{{ tec }}" aria-pressed="false">{{ tec }}</button>
+            {% endfor %}
+        </div>
+        <p id="projects-count" class="projects-count" aria-live="polite">
+            Exibindo {{ build_meta.total_projetos }} de {{ build_meta.total_projetos }} projetos
+        </p>
+    </div>
+
+    <div class="projects-grid">
+        {% for projeto in projetos %}
+        {% set links = projeto.links or {} %}
+        <article
+            class="project-card{% if projeto.destaque %} is-featured{% endif %}"
+            data-project-id="{{ projeto.id }}"
+            data-techs="{{ projeto.tecnologias | join(',') }}"
+            data-spotlight="true"
+            data-tilt="true"
+            data-reveal="true"
+            style="--stagger: {{ loop.index0 }};"
+        >
+            <div class="project-top">
+                <span class="project-category">{{ projeto.categoria }}</span>
+                {% if projeto.privado %}
+                    <span class="badge badge-corporativo">Projeto Corporativo / Privado</span>
+                {% else %}
+                    <span class="badge badge-opensource">{{ projeto.status_badge }}</span>
+                {% endif %}
+            </div>
+
+            <h3>{{ projeto.titulo }}</h3>
+            <p class="project-desc">{{ projeto.descricao }}</p>
+
+            {% if projeto.impacto %}
+            <div class="impact-box">
+                <strong>Impacto &amp; Engenharia:</strong> {{ projeto.impacto }}
+            </div>
+            {% endif %}
+
+            {% if projeto.privado and projeto.aviso_privacidade %}
+            <p class="privacy-note">🔒 {{ projeto.aviso_privacidade }}</p>
+            {% endif %}
+
+            <div class="tags">
+                {% for tec in projeto.tecnologias %}
+                <button type="button" class="tag tag-filter" data-filter-tag="{{ tec }}" aria-label="Filtrar projetos por {{ tec }}">{{ tec }}</button>
+                {% endfor %}
+            </div>
+
+            <div class="project-actions">
+                {% if not projeto.privado and links.repositorio %}
+                    <a href="{{ links.repositorio }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Ver Código</a>
+                {% endif %}
+
+                {% if links.demonstracao %}
+                    <a href="{{ links.demonstracao }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-crimson">Demonstração ao Vivo</a>
+                {% endif %}
+
+                {% if not links.repositorio and not links.demonstracao %}
+                    <span class="status-note">🛠️ Código em revisão técnica para publicação</span>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>

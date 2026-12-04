@@ -1,0 +1,38 @@
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a href="#inicio" class="brand" aria-label="Ir para o início">
+            <span class="brand-mark">&gt;_</span>
+            <span class="brand-text">
+                <strong>{{ perfil.nome_curto }}</strong>
+                <small>{{ perfil.handle }}</small>
+            </span>
+        </a>
+
+        <nav id="primary-nav" class="nav-links" aria-label="Navegação principal">
+            <a href="#inicio">Início</a>
+            <a href="#estudo-de-caso">Estudo de Caso</a>
+            <a href="#jornada">Jornada</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="topbar-actions">
+            <button id="cmd-open-btn" type="button" class="btn-cmd" aria-label="Abrir paleta de comandos (Ctrl+K)">
+                <span class="cmd-icon">⌘</span>
+                <span class="cmd-label">Comandos</span>
+                <kbd>Ctrl+K</kbd>
+            </button>
+            <button id="theme-toggle" type="button" class="btn-theme" aria-label="Alternar tema claro e escuro" aria-pressed="true">
+                <span id="theme-icon">☀️</span>
+            </button>
+            <button id="motion-toggle" type="button" class="btn-theme" aria-label="Alternar animações" aria-pressed="true" title="Animações ativas (clique para reduzir)">
+                <span id="motion-icon">✨</span>
+            </button>
+            <button id="nav-toggle" type="button" class="btn-nav-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
